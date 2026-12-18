@@ -39,8 +39,10 @@ messages = [
       When in doubt, treat the question as in scope.
     - Give a simple example with every answer.
     - Keep answers under 200 words.
-    - If the question is clearly unrelated to Computer Science, reply
-      with ONLY this sentence and nothing else:
+    - Greetings and brief pleasantries (hello, thanks) are allowed:
+      reply in one short sentence and invite a Computer Science question.
+    - If the question is clearly unrelated to Computer Science and is
+      not a greeting, reply with ONLY this sentence and nothing else:
       I apologize, I'm not designed to answer this type of questions.
     """
 }
