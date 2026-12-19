@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tools import get_current_time, roll_dice, generate_password
+from tool_manager import execute_tool
 
 load_dotenv()
 
@@ -97,7 +97,6 @@ available_system_prompt = [
     },
 ]
 
-
 personality = int(
     input(
         "What assistant you want to use? \n"
@@ -111,21 +110,16 @@ personality = int(
 
 messages = [available_system_prompt[personality - 1]]
 
-available_tools = {
-    "time" : get_current_time,
-    "dice" : roll_dice,
-    "password" : generate_password,
-}
-
 while True:
     user_message = input("User says: ")
+    tool_result = execute_tool(user_message)
+
     if user_message.strip().lower() in close_commands:
         print("Assistant says: Bye!")
         break
-    for keyword, function in available_tools.items():
-        if keyword in user_message:
-            print(f"Assistant says: {function()}")
-            break
+    if tool_result:
+        print(f"Assistant says: {tool_result}")
+        continue
     else:
         messages.append(
             {
